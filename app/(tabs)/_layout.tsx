@@ -24,8 +24,8 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: isDark ? '#111827' : COLORS.surface,
           borderTopColor: isDark ? '#1F2937' : COLORS.border,
-          height: 60,
-          paddingBottom: 8,
+          height: 70,
+          paddingBottom: 12,
           paddingTop: 8,
         },
       }}>
