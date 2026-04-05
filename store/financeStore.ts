@@ -24,11 +24,13 @@ export interface Goal {
 interface FinanceState {
   transactions: Transaction[];
   goals: Goal[];
+  monthlyBudget: number;
   addTransaction: (tx: Omit<Transaction, 'id'>) => void;
   deleteTransaction: (id: string) => void;
   addGoal: (goal: Omit<Goal, 'id' | 'currentAmount'>) => void;
   updateGoalProgress: (id: string, amount: number) => void;
   deleteGoal: (id: string) => void;
+  setMonthlyBudget: (amount: number) => void;
 }
 
 // Initial mock data to ensure the app doesn't look empty on first load (useful for the assignment)
@@ -49,6 +51,8 @@ export const useFinanceStore = create<FinanceState>()(
     (set) => ({
       transactions: initialTransactions,
       goals: initialGoals,
+      monthlyBudget: 1000,
+      setMonthlyBudget: (amount) => set({ monthlyBudget: amount }),
       addTransaction: (tx) => set((state) => ({
         transactions: [{ ...tx, id: Date.now().toString() }, ...state.transactions]
       })),
